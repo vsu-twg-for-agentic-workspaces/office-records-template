@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **One Issue = one task for one person.** Fill in every box so the assignee knows exactly what to do and the reviewer knows what to check.
+        **One Issue = one task for one person.** Fill in every box marked with a red star (GitHub does not enforce them in a private repository) so the assignee knows exactly what to do and the reviewer knows what to check.
 
         After you click **Create**, also set the GitHub fields on the right: **Assignees** (the same person as below), a **Label** for the task type (`notice`, `documentation`, `minutes`, `personnel-records` or `report`), and **Projects** → `Office tasks`.
 
