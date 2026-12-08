@@ -1,0 +1,88 @@
+name: Office task
+description: Ask one person to prepare one office record. The reviewer checks it before it is filed.
+title: "[Office task]: "
+labels: ["office-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **One Issue = one task for one person.** Fill in every box so the assignee knows exactly what to do and the reviewer knows what to check.
+
+        After you click **Create**, also set the GitHub fields on the right: **Assignees** (the same person as below), a **Label** for the task type (`notice`, `documentation`, `minutes`, `personnel-records` or `report`), and **Projects** → `Office tasks`.
+
+        **Data rule:** this repository is private, but every member of the office can read every file, and Git keeps old versions. Do not ask for home addresses, personal phone numbers, birthdates, civil status, photos of IDs, signatures, ID numbers, student records or grades.
+  - type: input
+    id: task
+    attributes:
+      label: Task
+      description: What should be done, in one line. Start with a verb.
+      placeholder: "Create the notice of meeting for the [month] faculty meeting"
+    validations:
+      required: true
+  - type: input
+    id: related-record
+    attributes:
+      label: Related meeting or record
+      description: Which meeting, event or record this task belongs to.
+      placeholder: "[Month day, year] faculty meeting"
+    validations:
+      required: true
+  - type: input
+    id: assignee
+    attributes:
+      label: Assignee (GitHub username)
+      description: The one person who does the task. Also choose this person under **Assignees** on the right after you create the Issue.
+      placeholder: "@firstname-lastname"
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer (GitHub username)
+      description: The one person who checks the work, asks for fixes and merges it. Not the assignee.
+      placeholder: "@firstname-lastname"
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverable files and folder
+      description: The exact folder and file names. The assignee writes only these files. Copy the starting form from `templates/`.
+      placeholder: |
+        Folder: meetings/YYYY-MM-DD-short-name/
+        File: notice-of-meeting.md (start from templates/notice-of-meeting.md, FM-VSU-05)
+    validations:
+      required: true
+  - type: input
+    id: due
+    attributes:
+      label: Due date
+      description: During the workshop, use the end of the capstone (Day 2, 3:50 PM).
+      placeholder: "YYYY-MM-DD, 3:50 PM"
+    validations:
+      required: true
+  - type: textarea
+    id: done-criteria
+    attributes:
+      label: Done criteria
+      description: What the reviewer checks before merging. Two to four short lines.
+      placeholder: |
+        - Follows the FM-VSU-05 layout with every field filled in
+        - Agenda has at least three items
+        - Real names, date and venue typed in after the 5-point review
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for the assignee (optional)
+      description: Background the assignee needs, such as the agenda items or the event in a few words. No personal data.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data privacy
+      options:
+        - label: This task asks for professional or office information only. It does not ask for home addresses, personal phone numbers, birthdates, civil status, ID numbers, signatures, student records, grades or other sensitive personal information (RA 10173).
+          required: true
