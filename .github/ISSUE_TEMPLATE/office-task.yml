@@ -6,11 +6,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        **One Issue = one task for one person.** Fill in every box marked with a red star (GitHub does not enforce them in a private repository) so the assignee knows exactly what to do and the reviewer knows what to check.
+        **One Issue = one task for one person.** Fill in every box except the optional notes (GitHub does not enforce required boxes in a private repository) so the assignee knows exactly what to do and the reviewer knows what to check.
 
         After you click **Create**, also set the GitHub fields on the right: **Assignees** (the same person as below), a **Label** for the task type (`notice`, `documentation`, `minutes`, `personnel-records` or `report`), and **Projects** → `Office tasks`.
 
-        **Data rule:** this repository is private, but every member of the office can read every file, and Git keeps old versions. Do not ask for home addresses, personal phone numbers, birthdates, civil status, photos of IDs, signatures, ID numbers, student records or grades.
+        **Data rule:** this repository is private, but every member of the office can read every file, and Git keeps old versions. Do not ask for home addresses, personal phone numbers, birthdates, civil status, photos of people without their consent, signatures, ID numbers, student records or grades.
   - type: input
     id: task
     attributes:
@@ -84,5 +84,5 @@ body:
     attributes:
       label: Data privacy
       options:
-        - label: This task asks for professional or office information only. It does not ask for home addresses, personal phone numbers, birthdates, civil status, ID numbers, signatures, student records, grades or other sensitive personal information (RA 10173).
+        - label: This task asks for professional or office information only. It does not ask for home addresses, personal phone numbers, birthdates, civil status, photos of people without their consent, ID numbers, signatures, student records, grades or other sensitive personal information (RA 10173).
           required: true
